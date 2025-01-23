@@ -1,8 +1,39 @@
+# Entornos virtuales
 env/
 venv/
-/docker_django/app/__pycache__
-/docker_django/app/admin/__pycache__
-/docker_django/app/apps/__pycache__
-/docker_django/app/migrations/__pycache__
-/docker_django/app/models/__pycache__
-/docker_django/docker_django/__pycache__
+
+# Archivos de configuración y caché de Django
+*.sqlite3
+*.log
+
+# Archivos generados por Docker
+docker-compose.override.yml
+*.env
+*.pid
+
+# Archivos de editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs del contenedor Docker
+*.log
+*.out
+
+# Archivos de compilación
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Ignorar cualquier archivo oculto en la raíz del proyecto
+.*
+*.cache
+
+# Agrega rutas específicas de tu estructura de proyecto
+/docker_django/app/__pycache__/
+/docker_django/app/admin/__pycache__/
+/docker_django/app/apps/__pycache__/
+/docker_django/app/migrations/__pycache__/
+/docker_django/app/models/__pycache__/
+/docker_django/docker_django/__pycache__/
