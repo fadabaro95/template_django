@@ -2,3 +2,7 @@ env/
 venv/
 /docker_django/app/__pycache__
 /docker_django/app/admin/__pycache__
+/docker_django/app/apps/__pycache__
+/docker_django/app/migrations/__pycache__
+/docker_django/app/models/__pycache__
+/docker_django/docker_django/__pycache__
