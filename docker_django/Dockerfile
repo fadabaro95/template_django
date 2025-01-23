@@ -16,7 +16,7 @@ RUN pip install -r requirements.txt
 # Copy project files
 COPY . .
 
-# Expone el puerto 8000 para Django
+# Expone el puerto 8001 para Django
 EXPOSE 8000
 
 # Comando por defecto para ejecutar el contenedor
