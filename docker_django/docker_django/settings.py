@@ -73,11 +73,17 @@ WSGI_APPLICATION = 'docker_django.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',  # Cambia 'mysql' por 'postgresql'
+        'NAME': 'GAFDB',  # Nombre de la base de datos
+        'USER': 'GAFDB_owner',  # Usuario de la base de datos
+        'PASSWORD': 'NxDM0X8WTokt',  # Contraseña de la base de datos
+        'HOST': 'ep-calm-poetry-a5r37b0j.us-east-2.aws.neon.tech',  # Host de la base de datos
+        'PORT': '5432',  # Puerto de PostgreSQL, usualmente 5432
+        'OPTIONS': {
+            'sslmode': 'require',  # Asegúrate de que SSL esté habilitado
+        }
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
