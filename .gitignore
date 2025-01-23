@@ -1,3 +1,4 @@
 env/
 venv/
 /docker_django/app/__pycache__
+/docker_django/app/admin/__pycache__
