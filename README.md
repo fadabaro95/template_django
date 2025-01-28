@@ -1,88 +1,93 @@
-# Django project code a CRM app tutorial
+# Django Docker Project Tutorial
 
-## Install Python and update PIP
+## Install Docker and Docker Compose
+> Windows, MacOS, or Linux  
+* Install [Docker Desktop](https://www.docker.com/products/docker-desktop) or [Docker Engine](https://docs.docker.com/engine/install/).  
+* Verify Docker installation:
+   ```bash
+   docker --version
+   docker-compose --version
+   ```
+
+## Build and Run the Project
 > PowerShell
-* Install [Python 3.12.0](https://www.python.org/downloads/release/python-3120/)
-* Check Python version: `python --version` o `py --version`
-* Install and upgrade PIP: `python -m pip install --upgrade pip` o `py -m pip install --upgrade pip`
+* Build the Docker images without cache:
+   ```bash
+   docker-compose build --no-cache
+   ```
+* Start the containers in detached mode:
+   ```bash
+   docker-compose up -d
+   ```
 
-## Configure the virtual environment
+## How to Stop the App
 > PowerShell
-* Allow execute scripts to activate a virtual environment: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`
-* Install the virtual environment package: `python -m pip install virtualenv` o `py -m pip install virtualenv`
-* Access the repository folder: `cd .\physical-asset-manager\`
-* Create a virtual environment: `python -m virtualenv venv` o `py -m virtualenv venv`
-* Activate the virtual environment: `.\venv\Scripts\activate`
-* Install the libraries required: `python -m pip install -r requirements.txt` o `py -m pip install -r requirements.txt`
-* Install Auditlog Library: `python -m pip install django-auditlog` o `py -m pip install django-auditlog`
-* Apply changes to CSS files: `python manage.py collectstatic` o `py manage.py collectstatic`
+* Stop and remove containers:
+   ```bash
+   docker-compose down
+   ```
 
-## How to run the app
+## Database Configuration
+> Dockerized PostgreSQL  
+* The database is configured in `docker-compose.yml` with the following default environment variables loaded from `.env.dev`:  
+   ```env
+   POSTGRES_DB=your_database
+   POSTGRES_USER=your_user
+   POSTGRES_PASSWORD=your_password
+   DATABASE_URL=postgres://your_user:your_password@db:5432/your_database
+   ```
+
+* To create and apply migrations:
+   ```bash
+   docker-compose exec web python manage.py makemigrations
+   docker-compose exec web python manage.py migrate
+   ```
+
+## Create a Superuser
 > PowerShell
-* Access the repository folder: `cd .\physical-asset-manager\`
-* Activate the virtual environment: `.\venv\Scripts\activate`
-* Run the app: `python manage.py runserver` o `py manage.py runserver`
-* Deactivate the virtual environment: `deactivate`
+* To create a superuser for the Django Admin Panel:
+   ```bash
+   docker-compose exec web python manage.py createsuperuser
+   ```
 
-## Configure PostgreSQL Database
-> Windows
-* Go to the link and install PostgreSQL: 
-[PostgreSQL Downloads](https://www.postgresql.org/download/)
-* (Optional) You may want to install PgAdmin for easier database management. Download it [here](https://www.pgadmin.org/download/).
-* Make sure the PostgreSQL bin directory is in your System Path. For example, if PostgreSQL is installed in `C:\Program Files\PostgreSQL\14\`, add this path:
-`C:\Program Files\PostgreSQL\14\bin`
-* Verify the configuration by opening CMD and typing:
-`psql --version`
+## Environment Variables
+Ensure your `.env.dev` file is properly configured with the following variables:
+```env
+DEBUG=True
+SECRET_KEY=<your_secret_key>
+DATABASE_URL=postgres://your_user:your_password@db:5432/your_database
+```
+
+## Access the Application
+> Browser  
+* Visit the application at:
+   ```bash
+   http://localhost:8001
+   ```
 
 ## Project Configuration
-* Create a new Django project:
-```bash
-django-admin startproject dcrm
-```
-* Change directory to the new project:
-```bash
-cd dcrm
-```
-* Create a new Django app:
-```bash
-python manage.py startapp website
-```
-* In `settings.py`, add `'website',` to `INSTALLED_APPS`:
-```python
-INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'website',
-]
-```
-* In `settings.py`, edit `DATABASES` to use PostgreSQL:
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'your_database_name',  // replace with your database name
-        'USER': 'your_user',            // replace with your database user
-        'PASSWORD': 'your_password',    // replace with your database password
-        'HOST': 'your_neon_host',       // replace with your Neon database host
-        'PORT': '5432',                  // default PostgreSQL port
-    }
-}
-```
-* Create the database in your PostgreSQL server:
-```sql
-CREATE DATABASE your_database_name;  // Replace with your database name
-```
-* Run the migrations:
-```bash
-python manage.py migrate  # o py manage.py migrate
-```
-* Create a superuser for the Django admin:
-```bash
-python manage.py createsuperuser  # o py.manage.py createsuperuser
-```
-* For import Data
-pip install pandas openpyxl
+> Django  
+* Access the container shell for additional setup if needed:
+   ```bash
+   docker-compose exec web bash
+   ```
+
+* To install a new package:
+   ```bash
+   docker-compose exec web pip install <package_name>
+   ```
+
+* Add the installed package to `requirements.txt`:
+   ```bash
+   docker-compose exec web pip freeze > requirements.txt
+   ```
+
+## Troubleshooting
+* If you encounter permission issues on Linux, use:
+   ```bash
+   sudo docker-compose up -d
+   ```
+* To view container logs:
+   ```bash
+   docker-compose logs -f
+   ```
