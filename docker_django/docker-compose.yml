@@ -1,5 +1,5 @@
 services:
-  web:
+  app:
     build: .
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
@@ -10,6 +10,28 @@ services:
       - ./.env.dev
     networks:
       - webnet
+
+  modulo2:
+    build:
+      context: .
+      dockerfile: Dockerfile.modulo2
+    ports:
+      - "8002:8000"
+    env_file:
+      - ./.env.dev
+    volumes:
+      - .:/usr/src/app
+
+  combined_app:
+    build:
+      context: .
+      dockerfile: Dockerfile.combined
+    ports:
+      - "8003:8000"
+    env_file:
+      - ./.env.dev
+    volumes:
+      - .:/usr/src/app
 
 networks:
   webnet:

@@ -27,6 +27,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-default-key-for-dev")
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost 127.0.0.1 0.0.0.0").split(" ")
 # Application definition
 
+# Aplicaciones base de Django
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -34,8 +35,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'app',
 ]
+
+# Activar o desactivar módulos según las variables de entorno
+if os.getenv('APP_ACTIVO', 'false').lower() == 'true':
+    INSTALLED_APPS.append('app')  # Activar la aplicación "app"
+
+if os.getenv('MODULO2_ACTIVO', 'false').lower() == 'true':
+    INSTALLED_APPS.append('modulo2')  # Activar la aplicación "modulo2"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
