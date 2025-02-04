@@ -20,12 +20,28 @@
    docker-compose up -d
    ```
 
+## Configure the virtual environment
+> PowerShell
+* Allow execute scripts to activate a virtual environment: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`
+* Install the virtual environment package: `python -m pip install virtualenv` o `py -m pip install virtualenv`
+* Access the repository folder: `cd .\template_django\`
+* Create a virtual environment: `python -m virtualenv venv` o `py -m virtualenv venv`
+* Activate the virtual environment: `.\venv\Scripts\activate`
+* Install the libraries required: `python -m pip install -r requirements.txt` o `py -m pip install -r requirements.txt`
+* Install Auditlog Library: `python -m pip install django-auditlog` o `py -m pip install django-auditlog`
+
 ## How to Stop the App
 > PowerShell
 * Stop and remove containers:
    ```bash
    docker-compose down
    ```
+
+   
+* Access the repository folder: `cd .\template_django\`
+* Activate the virtual environment: `.\venv\Scripts\activate`
+* Run the app: `python manage.py runserver` o `py manage.py runserver`
+* Deactivate the virtual environment: `deactivate`
 
 ## Database Configuration
 > Dockerized PostgreSQL  
